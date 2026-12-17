@@ -1,0 +1,110 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Hanken Grotesk', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Fjalla One', 'Hanken Grotesk', ui-sans-serif, sans-serif;
+
+  /* Ground and ink */
+  --color-ground: #ffffff;
+  --color-ground-dim: #f7f9fa;
+  --color-ink: #00171f;
+  --color-ink-soft: #4a5f68;
+  --color-ink-muted: #6b7f88;
+  --color-hairline: #e3e8ea;
+  --color-hairline-strong: #cfd8dc;
+
+  /* Accent roles */
+  --color-accent: #003459;
+  --color-accent-hover: #00243f;
+  --color-accent-tint: #e9f0f5;
+  --color-cerulean: #007ea7;
+
+  /* Machined surfaces */
+  --color-plate: #f1f4f5;
+  --color-plate-raised: #fbfcfc;
+  --color-plate-edge: #dce3e6;
+
+  /* Semantic states */
+  --color-ok: #1b6f57;
+  --color-ok-tint: #e8f2ee;
+  --color-warn: #8a5a00;
+  --color-warn-tint: #fbf1de;
+  --color-blocked: #9c1c2b;
+  --color-blocked-tint: #fbeaec;
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--color-ground);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.45;
+  }
+
+  ::selection {
+    background-color: var(--color-accent);
+    color: #ffffff;
+  }
+
+  h1,
+  h2,
+  h3 {
+    letter-spacing: 0.01em;
+  }
+
+  /* The search field renders its own clear control. */
+  input[type='search']::-webkit-search-cancel-button,
+  input[type='search']::-webkit-search-decoration {
+    -webkit-appearance: none;
+    appearance: none;
+  }
+}
+
+/* Brushed faceplate: used for the metric strip, settings groups and the auth card. */
+@utility plate-face {
+  background-image: linear-gradient(
+    180deg,
+    var(--color-plate-raised) 0%,
+    var(--color-plate) 100%
+  );
+  border: 1px solid var(--color-plate-edge);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.9),
+    0 1px 1px rgb(0 23 31 / 0.04);
+}
+
+/* Recessed well: search fields, filter selects, table toolbars. */
+@utility well-face {
+  background-color: #fcfdfd;
+  border: 1px solid var(--color-hairline);
+  box-shadow: inset 0 1px 2px rgb(0 23 31 / 0.07);
+}
+
+@utility numerals {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+@utility scroll-thin {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-hairline-strong) transparent;
+
+  &::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background-color: var(--color-hairline-strong);
+    border-radius: 2px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background-color: transparent;
+  }
+}

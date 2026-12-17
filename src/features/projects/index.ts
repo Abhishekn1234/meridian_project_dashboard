@@ -1,0 +1,6 @@
+export { ProjectsProvider } from './context/ProjectsProvider'
+export { useProjectActions } from './hooks/useProjectActions'
+export { useProjectFilters } from './hooks/useProjectFilters'
+export { useProjects } from './hooks/useProjects'
+export { ProjectDetailPage } from './pages/ProjectDetailPage'
+export { ProjectsPage } from './pages/ProjectsPage'
